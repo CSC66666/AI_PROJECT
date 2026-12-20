@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@300;400;500;700&family=Playfair+Display:wght@400;600;700;800&display=swap');
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Noto Sans SC', sans-serif;
+  background: #f5f3eb;
+  color: #1a1a1a;
+  overflow-x: hidden;
+}
+
+/* 装饰性纹理 */
+.texture-dots {
+  background-image: radial-gradient(rgba(13, 40, 24, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.texture-grid {
+  background-image:
+    linear-gradient(rgba(13, 40, 24, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(13, 40, 24, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* 章节标题装饰线 */
+.section-line::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: #e85d04;
+  margin-top: 16px;
+}
+
+.section-line-center::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: #e85d04;
+  margin: 16px auto 0;
+}
+
+/* 卡片悬停 */
+.card-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(13, 40, 24, 0.15);
+}
+
+/* 滚动触发动画 */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 肌肉条带动画 */
+.muscle-tight {
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+  animation: drawLine 2s ease-out forwards;
+}
+@keyframes drawLine {
+  to { stroke-dashoffset: 0; }
+}
+
+/* 标签 */
+.tag {
+  @apply inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium;
+}
+
+/* 数字序号圆圈 */
+.num-circle {
+  @apply w-10 h-10 rounded-full flex items-center justify-center font-display font-bold text-lg;
+}
+
+/* 分割线 */
+.vintage-divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: rgba(13, 40, 24, 0.3);
+}
+.vintage-divider::before,
+.vintage-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(13, 40, 24, 0.15);
+}
